@@ -4,15 +4,16 @@
   <title>URL-safe chs</title>
   <style>
     body { background: #334; color: silver; margin: 1em; }
-    s, u {
+    i, u {
       display: inline-block;
       font-family: monospace;
       font-size: 20px;
       padding: 2px 4px;
       text-decoration: none;
+      font-style: normal;
       margin-right: 4px;
     }
-    s { background-color: lightgreen; color: darkgreen; }
+    i { background-color: lightgreen; color: darkgreen; }
     u { background-color: yellow; color: sienna; }
   </style>
 </head><body>
@@ -26,14 +27,14 @@
 (function render() {
   'use strict';
   var codePoint, tagName, charStr, charTag,
-    htmlAccum = '\n<p>', accumByTagName = { s: '', u: '' };
+    htmlAccum = '\n<p>', accumByTagName = { i: '', u: '' };
   function jump(step) {
     codePoint += step;
     charStr += '&hellip;' + String.fromCharCode(codePoint);
   }
-  for (codePoint = 0; codePoint < 128; codePoint += 1) {
+  for (codePoint = 33; codePoint < 127; codePoint += 1) {
     charStr = String.fromCharCode(codePoint);
-    tagName = (((charStr === encodeURIComponent(charStr)) && 's')
+    tagName = (((charStr === encodeURIComponent(charStr)) && 'i')
       || ((charStr === encodeURI(charStr)) && 'u'));
     if (tagName) {
       if ((charStr === 'A') || (charStr === 'a')) { jump(25); }
@@ -45,7 +46,7 @@
   }
   htmlAccum += '</p>\n';
   function tagRow(tn) { htmlAccum += '<p>' + accumByTagName[tn] + '</p>\n'; }
-  tagRow('s');
+  tagRow('i');
   tagRow('u');
   document.body.innerHTML = htmlAccum;
 }());
