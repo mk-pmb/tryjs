@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head>
   <meta charset="UTF-8">
-  <title>URL-safe Characters</title>
+  <title>URL-safe chs</title>
   <style>
     body { background: #334; color: silver; margin: 1em; }
     s, u {
@@ -25,28 +25,29 @@
 /*jslint indent: 2, maxlen: 80, continue: false, unparam: false, browser: true */
 (function render() {
   'use strict';
-  var i, c, s, h = '\n<p>', t, g = { s: '', u: '' };
-  function jump(j) {
-    i += j;
-    s += '&hellip;' + String.fromCharCode(i);
+  var codePoint, tagName, charStr, charTag,
+    htmlAccum = '\n<p>', accumByTagName = { s: '', u: '' };
+  function jump(step) {
+    codePoint += step;
+    charStr += '&hellip;' + String.fromCharCode(codePoint);
   }
-  for (i = 0; i < 128; i += 1) {
-    s = String.fromCharCode(i);
-    c = (((s === encodeURIComponent(s)) && 's')
-      || ((s === encodeURI(s)) && 'u'));
-    if (c) {
-      if ((s === 'A') || (s === 'a')) { jump(25); }
-      if (s === '0') { jump(9); }
-      t = '<' + c + '>' + s + '</' + c + '>';
-      h += t;
-      g[c] += t;
+  for (codePoint = 0; codePoint < 128; codePoint += 1) {
+    charStr = String.fromCharCode(codePoint);
+    tagName = (((charStr === encodeURIComponent(charStr)) && 's')
+      || ((charStr === encodeURI(charStr)) && 'u'));
+    if (tagName) {
+      if ((charStr === 'A') || (charStr === 'a')) { jump(25); }
+      if (charStr === '0') { jump(9); }
+      charTag = '<' + tagName + '>' + charStr + '</' + tagName + '>';
+      htmlAccum += charTag;
+      accumByTagName[tagName] += charTag;
     }
   }
-  h += '</p>\n';
-  function r(k) { h += '<p>' + g[k] + '</p>\n'; }
-  r('s');
-  r('u');
-  document.body.innerHTML = h;
+  htmlAccum += '</p>\n';
+  function tagRow(tn) { htmlAccum += '<p>' + accumByTagName[tn] + '</p>\n'; }
+  tagRow('s');
+  tagRow('u');
+  document.body.innerHTML = htmlAccum;
 }());
 </script>
 
